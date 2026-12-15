@@ -15,6 +15,9 @@ STATUS_LINE = (
 
 
 def main() -> None:
+    # The gate takes 1 to 280 characters of UTF-8 text in one line.
+    assert 1 <= len(STATUS_LINE) <= 280
+    assert "\n" not in STATUS_LINE
     os.makedirs("/output", exist_ok=True)
     with open("/output/entry.txt", "w", encoding="utf-8") as handle:
         handle.write(STATUS_LINE + "\n")
